@@ -522,6 +522,8 @@
 
 ---
 
-Datos de [JobIn](https://joinjobin.es/?utm_source=github&utm_medium=social&utm_campaign=lista-github&utm_content=enl_github_lista), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es):
-puedes reutilizarlos citando a JobIn y enlazando a https://joinjobin.es. Los requisitos de cada práctica y el botón para aplicar
+Datos de [JobIn](https://joinjobin.es/?utm_source=github&utm_medium=social&utm_campaign=lista-github&utm_content=enl_github_lista), con licencia [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es):
+puedes citarlos y enlazarlos indicando que son de JobIn, sin uso comercial y sin obras derivadas. No se permite copiar
+estas prácticas para publicarlas en otra web, app o servicio de empleo o de prácticas
+([condiciones de uso](https://joinjobin.es/aviso-legal)). Los requisitos de cada práctica y el botón para aplicar
 están en su página de JobIn.
