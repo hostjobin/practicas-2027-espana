@@ -83,8 +83,10 @@ const tabla = (lista) => ["| Empresa | Puesto | Ciudad | Plazo | Ver en JobIn |"
 
 const pie = `---
 
-Datos de [JobIn](${WEB}/?${CAMPANA}), con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es):
-puedes reutilizarlos citando a JobIn y enlazando a ${WEB}. Los requisitos de cada práctica y el botón para aplicar
+Datos de [JobIn](${WEB}/?${CAMPANA}), con licencia [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es):
+puedes citarlos y enlazarlos indicando que son de JobIn, sin uso comercial y sin obras derivadas. No se permite copiar
+estas prácticas para publicarlas en otra web, app o servicio de empleo o de prácticas
+([condiciones de uso](${WEB}/aviso-legal)). Los requisitos de cada práctica y el botón para aplicar
 están en su página de JobIn.
 `;
 
