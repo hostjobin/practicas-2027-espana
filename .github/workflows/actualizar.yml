@@ -1,0 +1,55 @@
+# Actualiza la lista una vez a la semana con los datos abiertos de JobIn (https://joinjobin.es/datos/practicas-2027.json).
+#
+# Publica un único commit sin historial (commit huérfano + force push): así el repositorio no guarda, semana a semana, qué
+# abre cada empresa y cuándo. El force push es a propósito y solo en ESTE repositorio público.
+#
+# Si los datos no se pueden descargar, no son válidos o traen menos de la mitad de ofertas que la vez anterior, la tarea
+# falla sin publicar nada y GitHub avisa por correo. La lista publicada se queda como estaba.
+#
+# GitHub desactiva las tareas programadas de un repositorio público tras 60 días sin actividad. Aquí no pasa: cada
+# semana hay un commit nuevo (cambia al menos la fecha de «Actualizada el…»). Si alguna vez falla varias semanas seguidas,
+# revisa en Actions que la tarea siga activa.
+name: Actualizar la lista
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # lunes a las 05:00 UTC: 06:00 en Madrid en invierno, 07:00 en verano
+    - cron: "30 3 9 12 *" # primera lista, el 9/12/2026 a las 04:30 de Madrid (tras el despliegue nocturno); se puede quitar
+  workflow_dispatch:       # para lanzarla a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-lista
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Descargar los datos de JobIn
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 60 --max-time 120 \
+            --user-agent "JobIn-lista-github" \
+            --output "$RUNNER_TEMP/practicas-2027.json" \
+            https://joinjobin.es/datos/practicas-2027.json
+
+      - name: Generar la lista
+        run: node scripts/generar.mjs "$RUNNER_TEMP/practicas-2027.json" .
+
+      - name: Publicar sin historial
+        run: |
+          git config user.name "JobIn"
+          git config user.email "contactwithjobin@gmail.com"
+          git checkout --orphan publicada
+          git add -A
+          git commit --quiet -m "Lista actualizada el $(date -u +%F)"
+          git push --force origin publicada:main
